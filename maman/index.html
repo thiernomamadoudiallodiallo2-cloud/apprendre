@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apprendre l'Islam : Coran, Ablutions et Salat</title>
+    <style>
+        :root {
+            --primary-color: #1b5e20;
+            --primary-light: #4c8c4a;
+            --bg-color: #fdfaf6;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border-color: #e0e0e0;
+            --accent-color: #ffd700;
+            --playing-bg: #e8f5e9;
+            --secondary-color: #0d47a1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            background: white;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 90px;
+            z-index: 99;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            background: #eee;
+        }
+
+        .nav-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 1rem auto;
+            padding: 0 1rem;
+        }
+
+        .section { display: none; animation: fadeIn 0.5s ease; }
+        .section.active { display: block; }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+
+        .surah-recap { 
+            background: var(--primary-color); 
+            color: white; 
+            display: none; 
+            margin-bottom: 1.5rem;
+        }
+
+        .recap-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); 
+            gap: 10px; 
+            margin-top: 10px; 
+        }
+
+        .recap-item { 
+            background: rgba(255,255,255,0.1); 
+            padding: 10px; 
+            border-radius: 8px; 
+            text-align: center; 
+        }
+
+        .arabic-text { 
+            font-size: 2.2rem; 
+            text-align: right; 
+            color: var(--primary-color); 
+            direction: rtl; 
+            line-height: 1.8; 
+            margin-bottom: 1rem; 
+            font-family: 'Amiri', serif; 
+        }
+
+        .french-text { 
+            font-size: 1.1rem; 
+            color: var(--text-muted); 
+            border-top: 1px solid var(--border-color); 
+            padding-top: 10px; 
+            display: flex; 
+        }
+
+        .ayah-container.playing { 
+            background: var(--playing-bg); 
+            border-left: 5px solid var(--primary-color); 
+        }
+
+        .play-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            background: var(--primary-light);
+        }
+
+        .prayer-step {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .step-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .step-number { width: 30px; height: 30px; background: var(--secondary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+        
+        .invocation {
+            background: #fff9c4;
+            padding: 15px;
+            border-radius: 8px;
+            border-right: 4px solid #fbc02d;
+            margin-top: 10px;
+        }
+
+        .info-box {
+            background: #e1f5fe;
+            border-left: 5px solid #03a9f4;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: var(--secondary-color); color: white; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        footer { background: var(--text-main); color: white; text-align: center; padding: 2rem; margin-top: 2rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Apprendre l'Islam</h1>
+        <p>Coran avec Audio, Ablutions & Guide Salat</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="switchSection('coran', this)">📖 Coran</button>
+        <button class="nav-btn" onclick="switchSection('ablutions', this)">💧 Ablutions</button>
+        <button class="nav-btn" onclick="switchSection('priere', this)">🕌 Une Rak'ah</button>
+        <button class="nav-btn" onclick="switchSection('tashahhud', this)">🧎 Le Tashahhud</button>
+        <button class="nav-btn" onclick="switchSection('raquats', this)">🔢 Les Prières</button>
+    </nav>
+
+    <div class="container">
+        
+        <!-- SECTION CORAN -->
+        <div id="section-coran" class="section active">
+            <div class="card">
+                <select id="surahSelect" onchange="chargerSourate()" style="width:100%; padding:12px; border-radius:8px; font-size: 1rem; border: 1px solid #ccc;">
+                    <option value="">📖 Choisissez une sourate pour l'écouter...</option>
+                </select>
+            </div>
+
+            <!-- Résumé et bouton Tout Lire -->
+            <div id="surahRecap" class="card surah-recap">
+                <h3 style="text-align: center; margin-bottom: 10px;">Détails de la Sourate</h3>
+                <div class="recap-grid">
+                    <div class="recap-item">Versets<br><b id="countVerses">-</b></div>
+                    <div class="recap-item">Lieu<br><b id="revelationType">-</b></div>
+                </div>
+                <button onclick="jouerAudio(0)" style="width:100%; margin-top:15px; padding:12px; background:var(--accent-color); border:none; border-radius:8px; cursor:pointer; font-weight:bold; color: #333; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    LECTURE COMPLÈTE
+                </button>
+            </div>
+
+            <div id="quranContent"></div>
+        </div>
+
+        <!-- SECTION ABLUTIONS -->
+        <div id="section-ablutions" class="section">
+            <h2 style="text-align:center; color:var(--secondary-color); margin-bottom:20px;">Comment faire les Ablutions (Wudu)</h2>
+            <div class="info-box">
+                <b>Étape 0 : L'intention.</b> Dans votre cœur, ayez l'intention de vous purifier pour Allah. Puis dites : <i>Bismillah</i>.
+            </div>
+            <div id="ablutionsSteps"></div>
+        </div>
+
+        <!-- SECTION GUIDE RAK'AH -->
+        <div id="section-priere" class="section">
+            <h2 style="text-align: center; color: var(--secondary-color); margin-bottom: 20px;">Ce qu'on fait et dit dans une Rak'ah</h2>
+            <div class="info-box">Une Rak'ah est une "unité" de prière. Les prières sont faites de 2, 3 ou 4 Rak'ahs.</div>
+            <div id="prayerSteps"></div>
+        </div>
+
+        <!-- SECTION TASHAHHUD (TAYA) -->
+        <div id="section-tashahhud" class="section">
+            <h2 style="text-align: center; color: var(--secondary-color); margin-bottom: 20px;">Le Tashahhud (At-Tahiyyat)</h2>
+            
+            <div class="prayer-step">
+                <h3>1. Le Premier Tashahhud</h3>
+                <p>On le récite assis après la 2ème Rak'ah (dans les prières de 3 et 4 Rak'ats).</p>
+                <div class="invocation">
+                    <div dir="rtl" class="arabic-text" style="font-size:1.5rem;">التَّحِيَّاتُ لِلَّهِ، وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ.</div>
+                    <div style="font-style:italic; margin-top:10px;">At-tahiyyātu lillāhi, was-salawātu wat-tayyibāt. As-salāmu ‘alayka ayyuhan-nabiyyu wa rahmatullāhi wa barakātuh. As-salāmu ‘alaynā wa ‘alā ‘ibādillāhis-sālihīn. Ash-hadu an lā ilāha illallāh, wa ash-hadu anna Muhammadan ‘abduhu wa rasūluh.</div>
+                    <div style="font-size:0.9rem; color:#555; margin-top:5px;">Les salutations sont pour Allah, ainsi que les prières et les bonnes œuvres. Paix sur toi ô Prophète... J'atteste qu'il n'y a de divinité qu'Allah et que Muhammad est Son serviteur et Messager.</div>
+                </div>
+            </div>
+
+            <div class="prayer-step" style="border-top-color: var(--primary-color);">
+                <h3>2. La Prière Ibrahimiyya (Tashahhud Final)</h3>
+                <p>On l'ajoute au premier Tashahhud juste avant de finir la prière.</p>
+                <div class="invocation">
+                    <div dir="rtl" class="arabic-text" style="font-size:1.5rem;">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ.</div>
+                    <div style="font-style:italic; margin-top:10px;">Allāhumma salli ‘alā Muhammadin wa ‘alā āli Muhammad, kamā sallayta ‘alā Ibrāhīma wa ‘alā āli Ibrāhīm, innaka hamīdun majīd...</div>
+                    <div style="font-size:0.9rem; color:#555; margin-top:5px;">Ô Allah, prie sur Muhammad et sur la famille de Muhammad comme Tu as prié sur Ibrahim... Tu es certes digne de louange et de gloire.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION RÉCAPITULATIF RAK'ATS -->
+        <div id="section-raquats" class="section">
+            <h2 style="text-align: center; color: var(--secondary-color); margin-bottom: 20px;">Organisation des Prières</h2>
+            <table>
+                <thead>
+                    <tr><th>Nom</th><th>Rak'ats</th><th>Type</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><b>Subh / Fajr</b></td><td>2</td><td>Voix haute</td></tr>
+                    <tr><td><b>Dhuhr</b></td><td>4</td><td>Voix basse</td></tr>
+                    <tr><td><b>Asr</b></td><td>4</td><td>Voix basse</td></tr>
+                    <tr><td><b>Maghrib</b></td><td>3</td><td>2 haute / 1 basse</td></tr>
+                    <tr><td><b>Isha</b></td><td>4</td><td>2 haute / 2 basse</td></tr>
+                </tbody>
+            </table>
+            <div class="info-box" style="background: #fff3e0; border-color: #ff9800;">
+                <b>Le Salut Final :</b> Pour terminer, tournez la tête à droite et dites <i>"As-salamu 'alaykum wa rahmatullah"</i>, puis faites de même à gauche.
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© Guide d'Apprentissage Islamique - Thierno Mamadou Diallo</p>
+    </footer>
+
+    <script>
+        const ablutionsSteps = [
+            { t: "Laver les mains", d: "Laver les mains jusqu'aux poignets 3 fois en frottant entre les doigts.", e: "🧼" },
+            { t: "Rincer la bouche", d: "Prendre de l'eau dans la main droite et rincer la bouche 3 fois.", e: "👄" },
+            { t: "Le nez", d: "Aspirer de l'eau par le nez et la rejeter 3 fois.", e: "👃" },
+            { t: "Le visage", d: "Laver tout le visage 3 fois (du front au menton, d'une oreille à l'autre).", e: "😊" },
+            { t: "Les bras", d: "Laver le bras droit jusqu'au coude 3 fois, puis le bras gauche 3 fois.", e: "💪" },
+            { t: "La tête", d: "Passer les mains mouillées de l'avant à l'arrière de la tête 1 fois.", e: "💆" },
+            { t: "Les oreilles", d: "Passer l'index à l'intérieur et le pouce à l'extérieur des oreilles 1 fois.", e: "👂" },
+            { t: "Les pieds", d: "Laver le pied droit (entre les orteils) 3 fois, puis le gauche 3 fois.", e: "👣" }
+        ];
+
+        const prayerRakatsSteps = [
+            { titre: "Takbir al-Ihram", description: "Lever les mains et dire :", arabe: "اللَّهُ أَكْبَرُ", trans: "Allāhu Akbar", trad: "Allah est le plus Grand", emoji: "🙌" },
+            { titre: "Al-Fatiha", description: "Mains sur la poitrine, réciter obligatoirement :", arabe: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ...", trans: "Al-Hamdulillāhi Rabbil 'ālamīn...", trad: "Louange à Allah...", emoji: "🧍" },
+            { titre: "Ruku (Inclinaison)", description: "S'incliner, mains sur les genoux, et dire 3 fois :", arabe: "سُبْحَانَ رَبِّيَ الْعَظِيمِ", trans: "Subhāna Rabbiyal 'Adhīm", trad: "Gloire à mon Seigneur l'Immense", emoji: "🙇" },
+            { titre: "Se redresser", description: "Se remettre debout en disant :", arabe: "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ", trans: "Sami'allāhu liman hamidah", trad: "Allah écoute celui qui Le loue", emoji: "🙋" },
+            { titre: "Sujud (Prosternation)", description: "Front au sol, et dire 3 fois :", arabe: "سُبْحَانَ رَبِّيَ الأَعْلَى", trans: "Subhāna Rabbiyal A'lā", trad: "Gloire à mon Seigneur le Très-Haut", emoji: "🙏" },
+            { titre: "Assise entre Sujud", description: "S'asseoir brièvement en disant :", arabe: "رَبِّ اغْفِرْ لِي", trans: "Rabbighfir lī", trad: "Seigneur pardonne-moi", emoji: "🧎" },
+            { titre: "2ème Sujud", description: "Identique au premier.", arabe: "سُبْحَانَ رَبِّيَ الأَعْلَى", trans: "Subhāna Rabbiyal A'lā", trad: "Gloire à mon Seigneur le Très-Haut", emoji: "🙏" }
+        ];
+
+        let currentAudio = null;
+        let currentAyahIndex = null;
+        let allAyahAudios = [];
+
+        function switchSection(section, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`section-${section}`).classList.add('active');
+            btn.classList.add('active');
+            
+            if (currentAudio) currentAudio.pause();
+            if (section === 'ablutions') renderAblutions();
+            if (section === 'priere') renderPrayer();
+        }
+
+        function renderAblutions() {
+            const container = document.getElementById('ablutionsSteps');
+            if (container.innerHTML) return;
+            ablutionsSteps.forEach((s, i) => {
+                container.innerHTML += `
+                    <div class="prayer-step" style="border-top-color: #00bcd4;">
+                        <div class="step-header">
+                            <div class="step-number" style="background:#00bcd4;">${i+1}</div>
+                            <h3>${s.t}</h3>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <span style="font-size:2.5rem;">${s.e}</span>
+                            <p>${s.d}</p>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function renderPrayer() {
+            const container = document.getElementById('prayerSteps');
+            if (container.innerHTML) return;
+            prayerRakatsSteps.forEach((s, i) => {
+                container.innerHTML += `
+                    <div class="prayer-step">
+                        <div class="step-header">
+                            <div class="step-number">${i+1}</div>
+                            <h3>${s.titre}</h3>
+                        </div>
+                        <p>${s.description}</p>
+                        <div class="invocation">
+                            <div dir="rtl" class="arabic-text" style="font-size:1.3rem;">${s.arabe}</div>
+                            <div style="font-style:italic; font-size:0.9rem;">${s.trans}</div>
+                            <div style="font-size:0.8rem; color:#666;">${s.trad}</div>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        // Quran functions
+        async function chargerListeSourates() {
+            try {
+                const response = await fetch('https://api.alquran.cloud/v1/surah');
+                const data = await response.json();
+                const select = document.getElementById('surahSelect');
+                data.data.forEach(s => {
+                    const opt = document.createElement('option');
+                    opt.value = s.number;
+                    opt.textContent = `${s.number}. ${s.englishName} (${s.name})`;
+                    select.appendChild(opt);
+                });
+            } catch (e) { console.error(e); }
+        }
+
+        async function chargerSourate() {
+            const num = document.getElementById('surahSelect').value;
+            const contenu = document.getElementById('quranContent');
+            const recap = document.getElementById('surahRecap');
+            if (!num) return;
+
+            contenu.innerHTML = '<p style="text-align:center; padding: 20px;">Chargement de la parole sacrée...</p>';
+            
+            try {
+                // Fetch text (Arabic + French) and Audio (Mishary Rashid Alafasy)
+                const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,fr.hamidullah,ar.alafasy`);
+                const d = await res.json();
+                
+                const dataArabic = d.data[0];
+                const dataFrench = d.data[1];
+                const dataAudio = d.data[2];
+
+                allAyahAudios = dataAudio.ayahs;
+                
+                // Update Recap
+                document.getElementById('countVerses').textContent = dataArabic.ayahs.length;
+                document.getElementById('revelationType').textContent = dataArabic.revelationType === 'Meccan' ? 'Mecquoise' : 'Médinoise';
+                recap.style.display = 'block';
+
+                let html = '';
+                dataArabic.ayahs.forEach((ayah, i) => {
+                    html += `
+                        <div class="card ayah-container" id="ayah-${i}">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                                <button class="play-btn" onclick="jouerAudio(${i})">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="white" id="icon-${i}">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </button>
+                                <span style="font-size:0.85rem; color:var(--text-muted);">Verset ${ayah.numberInSurah}</span>
+                            </div>
+                            <div class="arabic-text">${ayah.text}</div>
+                            <div class="french-text">
+                                <b style="margin-right:12px;">${ayah.numberInSurah}.</b> ${dataFrench.ayahs[i].text}
+                            </div>
+                        </div>`;
+                });
+                contenu.innerHTML = html;
+            } catch (e) { 
+                contenu.innerHTML = "<p style='color:red; text-align:center;'>Désolé, une erreur est survenue lors du chargement.</p>"; 
+            }
+        }
+
+        function jouerAudio(index) {
+            // Si on clique sur le même verset déjà en cours
+            if (currentAudio && currentAyahIndex === index) {
+                if (currentAudio.paused) {
+                    currentAudio.play();
+                } else {
+                    currentAudio.pause();
+                }
+                return;
+            }
+
+            // Arrêter l'audio précédent
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+
+            currentAyahIndex = index;
+            currentAudio = new Audio(allAyahAudios[index].audio);
+            currentAudio.play();
+
+            // Gérer le style visuel
+            document.querySelectorAll('.ayah-container').forEach(el => el.classList.remove('playing'));
+            const el = document.getElementById(`ayah-${index}`);
+            if (el) {
+                el.classList.add('playing');
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            // Lecture automatique du verset suivant
+            currentAudio.onended = () => {
+                if (index + 1 < allAyahAudios.length) {
+                    jouerAudio(index + 1);
+                } else {
+                    document.querySelectorAll('.ayah-container').forEach(el => el.classList.remove('playing'));
+                }
+            };
+        }
+
+        window.onload = chargerListeSourates;
+    </script>
+</body>
+</html>
